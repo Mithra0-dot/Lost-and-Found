@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<a href="{{ url_for('post_item') }}" class="btn" style="margin-bottom:20px;">Post Item</a>
+
+<form method="get" style="margin-bottom: 30px;">
+    <input type="text" name="q" placeholder="Search items..." value="{{ q }}">
+    <select name="type">
+        <option value="all" {% if filter_type=='all' %}selected{% endif %}>All</option>
+        <option value="lost" {% if filter_type=='lost' %}selected{% endif %}>Lost</option>
+        <option value="found" {% if filter_type=='found' %}selected{% endif %}>Found</option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+
+{% for item in items %}
+<div class="item-card">
+    <h3>{{ item.title }}
+        <span class="label {% if item.item_type=='lost' %}lost{% else %}found{% endif %}">
+            {{ item.item_type|capitalize }}
+        </span>
+    </h3>
+    <p>{{ item.description }}</p>
+    {% if item.image_filename %}
+        <img src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" width="200" style="border-radius:10px;">
+    {% endif %}
+    <p>Contact: {{ item.contact }}</p>
+    <a href="{{ url_for('view_item', item_id=item.id) }}" class="btn">View Details</a>
+</div>
+{% else %}
+<p>No items found.</p>
+{% endfor %}
+{% endblock %}
+
